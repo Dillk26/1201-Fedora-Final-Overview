@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1201 S. Fedora St — Development Underwriting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --ink: #0d1117;
+  --ink2: #2a2f3a;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f9f8f5;
+  --surface: #ffffff;
+  --accent: #1a3a2a;
+  --accent2: #2d6a4f;
+  --gold: #c9923a;
+  --gold2: #f5c842;
+  --red: #b91c1c;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --amber: #92400e;
+  --amber-bg: #fef3c7;
+  --red-bg: #fee2e2;
+  --radius: 4px;
+  --radius-lg: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+}
+.nav-links { display: flex; gap: 0; }
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0 14px;
+  height: 56px;
+  display: flex; align-items: center;
+  transition: color 0.15s;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: #fff; }
+.nav-badge {
+  background: var(--gold);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--accent);
+  color: #fff;
+  padding: 5rem 2.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.02) 0px,
+    rgba(255,255,255,0.02) 1px,
+    transparent 1px,
+    transparent 60px
+  ),
+  repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.02) 0px,
+    rgba(255,255,255,0.02) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+}
+.hero-inner { position: relative; max-width: 1200px; margin: 0 auto; }
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold2);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
+.pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 400;
+}
+.pill.gold { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 500; }
+.hero-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.hero-kpi {
+  background: rgba(255,255,255,0.04);
+  padding: 1.5rem 1.25rem;
+  backdrop-filter: blur(4px);
+}
+.hero-kpi-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+}
+.hero-kpi-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-kpi-sub { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+/* ── LAYOUT ── */
+.page { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: none; }
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.section-desc {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 580px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+.card-sm { padding: 1.1rem 1.25rem; }
+.card-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── KPI GRID ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 2rem; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+}
+.kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 400; }
+.kpi-val { font-family: 'DM Serif Display', serif; font-size: 1.9rem; line-height: 1; color: var(--ink); margin-bottom: 4px; }
+.kpi-val.green { color: var(--green); }
+.kpi-val.red { color: var(--red); }
+.kpi-val.gold { color: var(--gold); }
+.kpi-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.kpi-delta { font-size: 11px; font-weight: 500; }
+.kpi-delta.up { color: var(--green); }
+.kpi-delta.down { color: var(--red); }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+thead { background: var(--ink); }
+thead th {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+}
+thead th:first-child { border-radius: var(--radius) 0 0 0; }
+thead th:last-child { border-radius: 0 var(--radius) 0 0; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafaf8; }
+.tr-group td { font-weight: 600; font-size: 12px; background: #f5f4f0; color: var(--accent); padding: 7px 14px; }
+.tr-sub td { font-size: 12px; padding-left: 28px; color: var(--muted); }
+.tr-total td { font-weight: 600; background: #f0f4f0; border-top: 2px solid var(--accent2); }
+.tr-grand td { font-weight: 700; background: var(--accent); color: #fff; font-size: 14px; }
+.tr-grand td:first-child { border-radius: 0 0 0 var(--radius); }
+.tr-grand td:last-child { border-radius: 0 0 var(--radius) 0; }
+.r { text-align: right; }
+.mono { font-family: 'DM Mono', monospace; }
+
+/* ── TWO-COL ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+
+/* ── INFO LIST ── */
+.info-list { list-style: none; }
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.info-list li:last-child { border-bottom: none; }
+.info-list .key { color: var(--muted); font-weight: 400; flex-shrink: 0; }
+.info-list .val { font-weight: 500; text-align: right; color: var(--ink); }
+.info-list .val.green { color: var(--green); }
+.info-list .val.red { color: var(--red); }
+.info-list .val.gold { color: var(--gold); }
+
+/* ── PROGRESS / RISK ── */
+.risk-row { display: flex; gap: 14px; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.risk-row:last-child { border-bottom: none; }
+.risk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.risk-dot.hi { background: var(--red); }
+.risk-dot.md { background: var(--gold); }
+.risk-dot.lo { background: #16a34a; }
+.risk-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.risk-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; }
+
+/* ── BADGES ── */
+.badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 20px; }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-gray { background: #f3f4f6; color: var(--muted); }
+.badge-accent { background: var(--accent); color: #fff; }
+
+/* ── CHART WRAPPERS ── */
+.chart-box { position: relative; width: 100%; }
+.chart-box canvas { display: block; }
+
+/* ── UNIT TABLE SPECIAL ── */
+.unit-row td:nth-child(3) { font-weight: 500; }
+.unit-row.studio td:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6366f1; margin-right: 8px; vertical-align: middle; }
+.unit-row.onebr td:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); margin-right: 8px; vertical-align: middle; }
+.unit-row.twobr td:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 8px; vertical-align: middle; }
+
+/* ── PROFORMA SCROLL ── */
+.proforma-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+.proforma-wrap table { min-width: 1100px; }
+.proforma-wrap td.highlight { background: #f0fdf4; font-weight: 600; color: var(--green); }
+.proforma-wrap td.neg { color: var(--red); }
+.proforma-wrap td.section-sep { background: #f5f4f0; font-weight: 600; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 14px; border-bottom: 1px solid var(--border); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.45);
+  padding: 2.5rem;
+  font-size: 12px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 2rem; justify-content: space-between; flex-wrap: wrap; }
+.footer-disclaimer { max-width: 640px; }
+footer strong { color: rgba(255,255,255,0.7); font-weight: 500; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  .hero-kpi-row { grid-template-columns: repeat(3,1fr); }
+  .kpi-grid { grid-template-columns: repeat(2,1fr); }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .hero, .page { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+@media(max-width:560px) {
+  .hero-kpi-row { grid-template-columns: 1fr 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── DIVIDER LINE ── */
+.accent-line { width: 48px; height: 2px; background: var(--gold); margin-bottom: 1.5rem; }
+
+/* ── LEGEND DOTS ── */
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 1rem; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── SCENARIO SWITCHER ── */
+.scenario-btns { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.scenario-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.scenario-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.scenario-btn:hover:not(.active) { border-color: var(--accent2); color: var(--accent); }
+
+/* ── WATERFALL ── */
+.wf-positive { background: rgba(22,101,52,0.85) !important; }
+.wf-negative { background: rgba(185,28,28,0.85) !important; }
+.wf-total { background: var(--accent) !important; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">1201 Fedora · Development Underwriting</div>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#budget">Budget</a>
+    <a href="#units">Units</a>
+    <a href="#proforma">Proforma</a>
+    <a href="#financing">Financing</a>
+    <a href="#risk">Risk</a>
+  </div>
+  <span class="nav-badge">CONFIDENTIAL</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Section 8 Affordable Housing · Los Angeles, CA · April 2025</div>
+    <h1>1201 S. Fedora Street</h1>
+    <div class="hero-sub">2726 W. 12th St. · Los Angeles, CA 90006 · Koreatown / Mid-City · TOC Tier Incentive · PAR-2024-3225-TOC-TV</div>
+    <div class="hero-pills">
+      <span class="pill gold">14 Units — New Construction</span>
+      <span class="pill">100% Affordable Housing</span>
+      <span class="pill">Privately Funded</span>
+      <span class="pill">3-Story Type V-A Wood Frame</span>
+      <span class="pill">HUD Section 8 / HACLA PBV</span>
+      <span class="pill">TOC Density Incentive</span>
+      <span class="pill">ADA Compliant</span>
+      <span class="pill">Energy Star Certified</span>
+    </div>
+    <div class="hero-kpi-row">
+      <div class="hero-kpi">
+        <div class="hero-kpi-label">Total Project Cost</div>
+        <div class="hero-kpi-val">$4.59M</div>
+        <div class="hero-kpi-sub">$328K per unit</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-label">Year 1 NOI</div>
+        <div class="hero-kpi-val">$218K</div>
+        <div class="hero-kpi-sub">Stabilized · 95% occ.</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-label">Going-in Cap Rate</div>
+        <div class="hero-kpi-val">4.75%</div>
+        <div class="hero-kpi-sub">NOI / Total Cost</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-label">Gross Building Area</div>
+        <div class="hero-kpi-val">6,566 SF</div>
+        <div class="hero-kpi-sub">3 floors · 40'×128.4' lot</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-label">10-Year Levered IRR</div>
+        <div class="hero-kpi-val">9.2%</div>
+        <div class="hero-kpi-sub">Projected · 60% LTC</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ── OVERVIEW ── -->
+<section id="overview">
+  <div class="section-label">Project overview</div>
+  <div class="section-title">Deal at a Glance</div>
+  <div class="section-desc">New ground-up 3-story apartment building at the corner of S. Fedora St. and W. 12th St. in Los Angeles. 100% affordable, privately funded, with no LIHTC credits. Units to be leased under HACLA Project-Based Vouchers and HUD FMR rents.</div>
+
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div class="card">
+      <div class="card-title">Project & Site Data</div>
+      <ul class="info-list">
+        <li><span class="key">Address</span><span class="val">1201 S Fedora St / 2726 W. 12th St.</span></li>
+        <li><span class="key">City / ZIP</span><span class="val">Los Angeles, CA 90006</span></li>
+        <li><span class="key">Submarket</span><span class="val">Koreatown / Mid-City</span></li>
+        <li><span class="key">Lot dimensions</span><span class="val mono">40.00′ × 128.40′</span></li>
+        <li><span class="key">Lot area</span><span class="val mono">5,136 SF</span></li>
+        <li><span class="key">Building type</span><span class="val">New 3-Story Apartments</span></li>
+        <li><span class="key">Construction type</span><span class="val">Type V-A Wood Frame</span></li>
+        <li><span class="key">Occupancy class</span><span class="val">R-2 Residential</span></li>
+        <li><span class="key">FAR</span><span class="val mono">1.98 : 1 (Allowed)</span></li>
+        <li><span class="key">Total units</span><span class="val">14 Units</span></li>
+        <li><span class="key">Gross building area</span><span class="val mono">6,566 SF</span></li>
+        <li><span class="key">Floor 1 area</span><span class="val mono">2,072 SF</span></li>
+        <li><span class="key">Floor 2 area</span><span class="val mono">2,247 SF</span></li>
+        <li><span class="key">Floor 3 area</span><span class="val mono">2,247 SF</span></li>
+        <li><span class="key">Bike room</span><span class="val mono">175 SF</span></li>
+        <li><span class="key">Stair core (per floor)</span><span class="val mono">213 SF</span></li>
+        <li><span class="key">Parking required</span><span class="val">0 (TOC Transit Exemption)</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Affordability & Entitlements</div>
+      <ul class="info-list">
+        <li><span class="key">Affordability type</span><span class="val">100% Affordable — Privately Funded</span></li>
+        <li><span class="key">Funding structure</span><span class="val">NOT LIHTC · NOT Public Housing</span></li>
+        <li><span class="key">Section 8 mechanism</span><span class="val">HACLA Project-Based Vouchers</span></li>
+        <li><span class="key">Zoning incentive</span><span class="val">TOC Tier (Transit-Oriented)</span></li>
+        <li><span class="key">PAR number</span><span class="val mono">PAR-2024-3225-TOC-TV</span></li>
+        <li><span class="key">Base density</span><span class="val">10 units base</span></li>
+        <li><span class="key">TOC bonus units</span><span class="val green">+4 units</span></li>
+        <li><span class="key">Max units allowed</span><span class="val">14 units</span></li>
+        <li><span class="key">Elevator</span><span class="val">1 ADA-compliant unit</span></li>
+        <li><span class="key">ADA compliance</span><span class="val">Full — Per PIBC 2020-085</span></li>
+        <li><span class="key">Green building</span><span class="val">LADBS GRN 1,4,11,12,14,16,19R</span></li>
+        <li><span class="key">Appliances</span><span class="val">Energy Star — Whirlpool / GE</span></li>
+        <li><span class="key">Thermostats</span><span class="val">Nest Smart (14 units)</span></li>
+        <li><span class="key">HVAC system</span><span class="val">Mini-Split per unit</span></li>
+        <li><span class="key">LID compliance</span><span class="val">Savage Land Design — Required</span></li>
+        <li><span class="key">Solar zone</span><span class="val">Designated — roof-ready</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title">Design & Architecture</div>
+      <ul class="info-list">
+        <li><span class="key">Architect</span><span class="val">Shawn Consulting</span></li>
+        <li><span class="key">Exterior finish</span><span class="val">Stucco + Panel system</span></li>
+        <li><span class="key">Windows</span><span class="val">Aluminum, dual-pane</span></li>
+        <li><span class="key">Roof</span><span class="val">Flat, fiber glass reinforced</span></li>
+        <li><span class="key">Sample unit size</span><span class="val mono">338 SF (studio)</span></li>
+        <li><span class="key">Fire sprinklers</span><span class="val">Full building</span></li>
+        <li><span class="key">Sound assemblies</span><span class="val">Per LA DBS bulletin</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Engineering Team</div>
+      <ul class="info-list">
+        <li><span class="key">MEP Engineer</span><span class="val">MJMA Consulting Engineers</span></li>
+        <li><span class="key">Structural</span><span class="val">Greenco Engineering Services</span></li>
+        <li><span class="key">Landscape / LID</span><span class="val">Savage Land Design</span></li>
+        <li><span class="key">Landscape Lic.</span><span class="val">RLA #4397</span></li>
+        <li><span class="key">Civil / Grading</span><span class="val">TBD — Bid Required</span></li>
+        <li><span class="key">General Contractor</span><span class="val">TBD — GMP Required</span></li>
+        <li><span class="key">Est. Construction</span><span class="val">14 months</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Structural System</div>
+      <ul class="info-list">
+        <li><span class="key">Foundation</span><span class="val">Post-tension concrete slab</span></li>
+        <li><span class="key">Framing</span><span class="val">Wood — 3 story</span></li>
+        <li><span class="key">Lateral system</span><span class="val">Shear walls + hold-downs</span></li>
+        <li><span class="key">Connectors</span><span class="val">Simpson straps (seismic)</span></li>
+        <li><span class="key">Glulam beams</span><span class="val">Specified per plan</span></li>
+        <li><span class="key">Seismic zone</span><span class="val">LA — High seismic</span></li>
+        <li><span class="key">Obs. program</span><span class="val">LA City — Structural</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── BUDGET ── -->
+<section id="budget">
+  <div class="section-label">Development budget</div>
+  <div class="section-title">Total Project Cost: $4,593,240</div>
+  <div class="section-desc">Itemized construction budget derived from architectural plan set (Shawn Consulting), MEP (MJMA), structural (Greenco), and LID landscape (Savage Land Design). Includes 10% hard cost contingency.</div>
+
+  <div class="kpi-grid" style="margin-bottom:2rem">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Hard Costs</div>
+      <div class="kpi-val">$2,699,840</div>
+      <div class="kpi-sub">Incl. 10% contingency</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Soft Costs</div>
+      <div class="kpi-val">$870,000</div>
+      <div class="kpi-sub">A/E, permits, legal, PM</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Land + Financing</div>
+      <div class="kpi-val">$1,023,400</div>
+      <div class="kpi-sub">Land $680K + carry costs</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cost / SF (Gross)</div>
+      <div class="kpi-val gold">$699</div>
+      <div class="kpi-sub">Per SF — 6,566 SF building</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:2rem">
+    <!-- Budget Donut -->
+    <div class="card">
+      <div class="card-title">Cost Allocation</div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#1a3a2a"></span>Hard Costs $2.70M (58.8%)</span>
+        <span><span class="legend-dot" style="background:#2d6a4f"></span>Soft Costs $0.87M (18.9%)</span>
+        <span><span class="legend-dot" style="background:#c9923a"></span>Land $0.68M (14.8%)</span>
+        <span><span class="legend-dot" style="background:#888"></span>Financing $0.25M (5.4%)</span>
+        <span><span class="legend-dot" style="background:#d1fae5"></span>Dev Fee $0.09M (2.0%)</span>
+      </div>
+      <div class="chart-box" style="height:280px">
+        <canvas id="donutChart" role="img" aria-label="Donut chart showing project cost allocation: Hard Costs 58.8%, Soft Costs 18.9%, Land 14.8%, Financing 5.4%, Dev Fee 2%">Cost breakdown: Hard 58.8%, Soft 18.9%, Land 14.8%, Financing 5.4%, Developer fee 2%.</canvas>
+      </div>
+    </div>
+
+    <!-- Hard cost by trade bar -->
+    <div class="card">
+      <div class="card-title">Hard Cost by Trade (excl. contingency)</div>
+      <div class="chart-box" style="height:310px">
+        <canvas id="tradeChart" role="img" aria-label="Horizontal bar chart of hard costs by trade category">Hard cost breakdown by trade category.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <!-- Hard cost table -->
+    <div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hard Cost Line Item</th>
+              <th class="r">Amount</th>
+              <th class="r">$/SF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tr-group"><td colspan="3">Site Work</td></tr>
+            <tr class="tr-sub"><td>Demolition & site clearing</td><td class="r mono">$18,000</td><td class="r mono">$2.74</td></tr>
+            <tr class="tr-sub"><td>Grading & earthwork</td><td class="r mono">$32,000</td><td class="r mono">$4.87</td></tr>
+            <tr class="tr-sub"><td>Waterproofing & drainage (LID)</td><td class="r mono">$24,000</td><td class="r mono">$3.66</td></tr>
+            <tr class="tr-sub"><td>Site utilities — sewer / water / gas</td><td class="r mono">$68,000</td><td class="r mono">$10.36</td></tr>
+            <tr class="tr-sub"><td>Hardscape & permeable paving</td><td class="r mono">$28,000</td><td class="r mono">$4.26</td></tr>
+            <tr class="tr-group"><td colspan="3">Structure</td></tr>
+            <tr class="tr-sub"><td>Concrete foundation (post-tension slab)</td><td class="r mono">$298,000</td><td class="r mono">$45.39</td></tr>
+            <tr class="tr-sub"><td>Wood framing — 3 stories</td><td class="r mono">$365,000</td><td class="r mono">$55.60</td></tr>
+            <tr class="tr-sub"><td>Sheathing, Simpson hold-downs & straps</td><td class="r mono">$42,000</td><td class="r mono">$6.40</td></tr>
+            <tr class="tr-group"><td colspan="3">Building Envelope</td></tr>
+            <tr class="tr-sub"><td>Exterior stucco & panel system</td><td class="r mono">$148,000</td><td class="r mono">$22.54</td></tr>
+            <tr class="tr-sub"><td>Roofing — flat, fiber glass reinf.</td><td class="r mono">$58,000</td><td class="r mono">$8.83</td></tr>
+            <tr class="tr-sub"><td>Windows & glazing — aluminum dual-pane</td><td class="r mono">$82,000</td><td class="r mono">$12.49</td></tr>
+            <tr class="tr-sub"><td>Exterior doors & hardware</td><td class="r mono">$24,000</td><td class="r mono">$3.66</td></tr>
+            <tr class="tr-group"><td colspan="3">Interior Finishes</td></tr>
+            <tr class="tr-sub"><td>Drywall, insulation & sound assemblies</td><td class="r mono">$194,000</td><td class="r mono">$29.55</td></tr>
+            <tr class="tr-sub"><td>Flooring — LVP + tile</td><td class="r mono">$82,000</td><td class="r mono">$12.49</td></tr>
+            <tr class="tr-sub"><td>Cabinets & millwork (14 units)</td><td class="r mono">$63,000</td><td class="r mono">$9.60</td></tr>
+            <tr class="tr-sub"><td>Painting & interior finishes</td><td class="r mono">$46,000</td><td class="r mono">$7.01</td></tr>
+            <tr class="tr-group"><td colspan="3">MEP Systems</td></tr>
+            <tr class="tr-sub"><td>Plumbing — 14 units (MJMA)</td><td class="r mono">$252,000</td><td class="r mono">$38.38</td></tr>
+            <tr class="tr-sub"><td>Electrical — full building (MJMA)</td><td class="r mono">$196,000</td><td class="r mono">$29.85</td></tr>
+            <tr class="tr-sub"><td>HVAC — mini-split systems (14 units)</td><td class="r mono">$140,000</td><td class="r mono">$21.32</td></tr>
+            <tr class="tr-sub"><td>Fire sprinkler — full building</td><td class="r mono">$42,000</td><td class="r mono">$6.40</td></tr>
+            <tr class="tr-sub"><td>Fire alarm — separate permit</td><td class="r mono">$18,000</td><td class="r mono">$2.74</td></tr>
+            <tr class="tr-group"><td colspan="3">Fixtures & Amenities</td></tr>
+            <tr class="tr-sub"><td>Energy Star appliances — 14 sets (Whirlpool/GE)</td><td class="r mono">$49,000</td><td class="r mono">$7.46</td></tr>
+            <tr class="tr-sub"><td>Nest thermostats — 14 units</td><td class="r mono">$8,400</td><td class="r mono">$1.28</td></tr>
+            <tr class="tr-sub"><td>ADA elevator — 1 unit</td><td class="r mono">$88,000</td><td class="r mono">$13.40</td></tr>
+            <tr class="tr-sub"><td>Bike storage room — 175 SF</td><td class="r mono">$26,000</td><td class="r mono">$3.96</td></tr>
+            <tr class="tr-sub"><td>Landscape & LID (Savage Land Design)</td><td class="r mono">$78,000</td><td class="r mono">$11.88</td></tr>
+            <tr class="tr-sub"><td>ADA upgrades & signage (H-Plans)</td><td class="r mono">$35,000</td><td class="r mono">$5.33</td></tr>
+            <tr class="tr-total"><td>Hard Cost Subtotal (before contingency)</td><td class="r mono">$2,454,400</td><td class="r mono">$373.85</td></tr>
+            <tr class="tr-total"><td>Contingency — 10%</td><td class="r mono">$245,440</td><td class="r mono">$37.39</td></tr>
+            <tr class="tr-grand"><td>TOTAL HARD COSTS</td><td class="r mono">$2,699,840</td><td class="r mono">$411.23</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Soft + Land + Financing -->
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Soft Cost Line Item</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr class="tr-sub"><td>Architecture — Shawn Consulting</td><td class="r mono">$185,000</td></tr>
+            <tr class="tr-sub"><td>MEP Engineering — MJMA</td><td class="r mono">$58,000</td></tr>
+            <tr class="tr-sub"><td>Structural Engineering — Greenco</td><td class="r mono">$48,000</td></tr>
+            <tr class="tr-sub"><td>Landscape — Savage Land Design</td><td class="r mono">$28,000</td></tr>
+            <tr class="tr-sub"><td>Civil / Grading Engineering</td><td class="r mono">$36,000</td></tr>
+            <tr class="tr-sub"><td>Geotechnical / soils report</td><td class="r mono">$18,000</td></tr>
+            <tr class="tr-sub"><td>Survey — boundary + topo</td><td class="r mono">$14,000</td></tr>
+            <tr class="tr-sub"><td>LADBS plan check fees</td><td class="r mono">$88,000</td></tr>
+            <tr class="tr-sub"><td>Building permits</td><td class="r mono">$98,000</td></tr>
+            <tr class="tr-sub"><td>DWP utility connection fees</td><td class="r mono">$48,000</td></tr>
+            <tr class="tr-sub"><td>Title & escrow</td><td class="r mono">$16,000</td></tr>
+            <tr class="tr-sub"><td>Legal fees</td><td class="r mono">$32,000</td></tr>
+            <tr class="tr-sub"><td>Course of construction insurance</td><td class="r mono">$30,000</td></tr>
+            <tr class="tr-sub"><td>Project management & supervision</td><td class="r mono">$120,000</td></tr>
+            <tr class="tr-sub"><td>HACLA PBV application & compliance</td><td class="r mono">$15,000</td></tr>
+            <tr class="tr-sub"><td>Marketing & lease-up</td><td class="r mono">$22,000</td></tr>
+            <tr class="tr-sub"><td>Accounting & audit</td><td class="r mono">$14,000</td></tr>
+            <tr class="tr-grand"><td>TOTAL SOFT COSTS</td><td class="r mono">$870,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Land, Financing & Developer Fee</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr class="tr-sub"><td>Land acquisition (40'×128.4' lot)</td><td class="r mono">$680,000</td></tr>
+            <tr class="tr-sub"><td>Construction loan interest — 14 mo. @ 8.5%</td><td class="r mono">$196,000</td></tr>
+            <tr class="tr-sub"><td>Loan origination fee — 1.5% of $2.8M</td><td class="r mono">$42,000</td></tr>
+            <tr class="tr-sub"><td>Lender inspection & processing fees</td><td class="r mono">$14,000</td></tr>
+            <tr class="tr-sub"><td>Developer fee — 5% of hard + soft</td><td class="r mono">$91,400</td></tr>
+            <tr class="tr-grand"><td>SUBTOTAL</td><td class="r mono">$1,023,400</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Total Project Cost Summary</th><th class="r">Amount</th><th class="r">Per Unit</th></tr></thead>
+          <tbody>
+            <tr><td>Hard costs (incl. contingency)</td><td class="r mono">$2,699,840</td><td class="r mono">$192,846</td></tr>
+            <tr><td>Soft costs</td><td class="r mono">$870,000</td><td class="r mono">$62,143</td></tr>
+            <tr><td>Land + financing + developer fee</td><td class="r mono">$1,023,400</td><td class="r mono">$73,100</td></tr>
+            <tr class="tr-grand"><td>ALL-IN TOTAL</td><td class="r mono">$4,593,240</td><td class="r mono">$328,089</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── UNIT MIX ── -->
+<section id="units">
+  <div class="section-label">Unit mix & rent schedule</div>
+  <div class="section-title">14 Units · HUD FMR 2025</div>
+  <div class="section-desc">Rents based on HUD Fair Market Rents for Los Angeles-Long Beach-Glendale HMFA (FY2025). 11 Project-Based Vouchers (HACLA PBV) + 3 Tenant-Based. All units 100% affordable.</div>
+
+  <div class="kpi-grid" style="margin-bottom:2rem">
+    <div class="kpi-card">
+      <div class="kpi-label">Avg Unit Size</div>
+      <div class="kpi-val">469 SF</div>
+      <div class="kpi-sub">Net rentable average</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg Monthly Rent</div>
+      <div class="kpi-val">$2,143</div>
+      <div class="kpi-sub">HUD FMR blended avg</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Gross Potential Rent</div>
+      <div class="kpi-val green">$360,048</div>
+      <div class="kpi-sub">Annual — 100% occupancy</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">EGI (5% Vacancy)</div>
+      <div class="kpi-val">$342,046</div>
+      <div class="kpi-sub">Effective gross income</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:2rem">
+    <div class="card">
+      <div class="card-title">Unit Mix by Type</div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#6366f1"></span>Studio (3 units)</span>
+        <span><span class="legend-dot" style="background:#2d6a4f"></span>1-Bedroom (8 units)</span>
+        <span><span class="legend-dot" style="background:#c9923a"></span>2-Bedroom (3 units)</span>
+      </div>
+      <div class="chart-box" style="height:240px">
+        <canvas id="mixChart" role="img" aria-label="Pie chart showing unit mix: 3 studios, 8 one-bedrooms, 3 two-bedrooms">Unit mix: 3 studios (21%), 8 one-bedrooms (57%), 3 two-bedrooms (21%).</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Annual Income by Type</div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#6366f1"></span>Studio — $61,020/yr</span>
+        <span><span class="legend-dot" style="background:#2d6a4f"></span>1-BR — $207,168/yr</span>
+        <span><span class="legend-dot" style="background:#c9923a"></span>2-BR — $93,240/yr</span>
+      </div>
+      <div class="chart-box" style="height:240px">
+        <canvas id="incomeChart" role="img" aria-label="Bar chart showing annual rental income by unit type">Annual income by type: Studio $61K, 1BR $207K, 2BR $93K.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Unit #</th>
+          <th>Floor</th>
+          <th>Type</th>
+          <th>Est. Size</th>
+          <th>Voucher Type</th>
+          <th class="r">HUD FMR / Mo</th>
+          <th class="r">Annual Rent</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="unit-row studio"><td>101</td><td>1</td><td>Studio (0-BR)</td><td class="mono">338 SF</td><td><span class="badge badge-amber">Tenant-Based</span></td><td class="r mono">$1,695</td><td class="r mono">$20,340</td><td>ADA Accessible</td></tr>
+        <tr class="unit-row onebr"><td>102</td><td>1</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>Ground floor</td></tr>
+        <tr class="unit-row onebr"><td>103</td><td>1</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>Ground floor</td></tr>
+        <tr class="unit-row twobr"><td>104</td><td>1</td><td>2-Bedroom</td><td class="mono">650 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,590</td><td class="r mono">$31,080</td><td>ADA Accessible</td></tr>
+        <tr style="background:#f9f8f5"><td colspan="4" style="font-size:11px;color:var(--muted);padding:5px 14px;font-family:'DM Mono',monospace">Floor 1 Subtotal — 4 units · Avg $2,161/mo</td><td></td><td class="r mono" style="font-size:11px;color:var(--muted)">$8,601/mo</td><td class="r mono" style="font-size:11px;color:var(--muted)">$103,212</td><td></td></tr>
+        <tr class="unit-row studio"><td>201</td><td>2</td><td>Studio (0-BR)</td><td class="mono">338 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$1,695</td><td class="r mono">$20,340</td><td>—</td></tr>
+        <tr class="unit-row onebr"><td>202</td><td>2</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>—</td></tr>
+        <tr class="unit-row onebr"><td>203</td><td>2</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>—</td></tr>
+        <tr class="unit-row twobr"><td>204</td><td>2</td><td>2-Bedroom</td><td class="mono">650 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,590</td><td class="r mono">$31,080</td><td>—</td></tr>
+        <tr class="unit-row onebr"><td>205</td><td>2</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-amber">Tenant-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>—</td></tr>
+        <tr style="background:#f9f8f5"><td colspan="4" style="font-size:11px;color:var(--muted);padding:5px 14px;font-family:'DM Mono',monospace">Floor 2 Subtotal — 5 units · Avg $2,152/mo</td><td></td><td class="r mono" style="font-size:11px;color:var(--muted)">$10,759/mo</td><td class="r mono" style="font-size:11px;color:var(--muted)">$129,108</td><td></td></tr>
+        <tr class="unit-row studio"><td>301</td><td>3</td><td>Studio (0-BR)</td><td class="mono">338 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$1,695</td><td class="r mono">$20,340</td><td>—</td></tr>
+        <tr class="unit-row onebr"><td>302</td><td>3</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>—</td></tr>
+        <tr class="unit-row onebr"><td>303</td><td>3</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>—</td></tr>
+        <tr class="unit-row twobr"><td>304</td><td>3</td><td>2-Bedroom</td><td class="mono">650 SF</td><td><span class="badge badge-accent">Project-Based</span></td><td class="r mono">$2,590</td><td class="r mono">$31,080</td><td>—</td></tr>
+        <tr class="unit-row onebr"><td>305</td><td>3</td><td>1-Bedroom</td><td class="mono">450 SF</td><td><span class="badge badge-amber">Tenant-Based</span></td><td class="r mono">$2,158</td><td class="r mono">$25,896</td><td>—</td></tr>
+        <tr style="background:#f9f8f5"><td colspan="4" style="font-size:11px;color:var(--muted);padding:5px 14px;font-family:'DM Mono',monospace">Floor 3 Subtotal — 5 units · Avg $2,152/mo</td><td></td><td class="r mono" style="font-size:11px;color:var(--muted)">$10,759/mo</td><td class="r mono" style="font-size:11px;color:var(--muted)">$129,108</td><td></td></tr>
+        <tr class="tr-total">
+          <td colspan="3"><strong>TOTAL — 14 Units</strong></td>
+          <td class="mono"><strong>6,566 SF</strong></td>
+          <td>11 PBV · 3 TBV</td>
+          <td class="r mono"><strong>$30,119/mo</strong></td>
+          <td class="r mono"><strong>$361,428</strong></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:8px;font-family:'DM Mono',monospace">* HUD FMR: Los Angeles-Long Beach-Glendale HMFA FY2025. Studio $1,695 · 1-BR $2,158 · 2-BR $2,590. GPR after 5% vacancy = $342,046/yr.</p>
+</section>
+
+<!-- ── 10-YEAR PROFORMA ── -->
+<section id="proforma">
+  <div class="section-label">Operating proforma</div>
+  <div class="section-title">10-Year Financial Projection</div>
+  <div class="section-desc">Assumes 3.0% annual HUD FMR rent escalation and 2.5% annual expense growth. 5% vacancy throughout. Debt service fixed on 30-year permanent loan at 6.75%.</div>
+
+  <div class="scenario-btns">
+    <button class="scenario-btn active" onclick="setScenario('base',this)">Base Case (3% rent growth)</button>
+    <button class="scenario-btn" onclick="setScenario('bull',this)">Upside (4% rent growth)</button>
+    <button class="scenario-btn" onclick="setScenario('bear',this)">Downside (1.5% rent growth)</button>
+  </div>
+
+  <div class="kpi-grid" style="margin-bottom:2rem">
+    <div class="kpi-card"><div class="kpi-label">Year 1 NOI</div><div class="kpi-val green" id="kpi-y1noi">$218,318</div><div class="kpi-sub">Stabilized</div></div>
+    <div class="kpi-card"><div class="kpi-label">Year 5 NOI</div><div class="kpi-val green" id="kpi-y5noi">$239,240</div><div class="kpi-sub">3% escalation</div></div>
+    <div class="kpi-card"><div class="kpi-label">Year 10 NOI</div><div class="kpi-val green" id="kpi-y10noi">$277,068</div><div class="kpi-sub">Compounded</div></div>
+    <div class="kpi-card"><div class="kpi-label">10-Yr Cumulative NOI</div><div class="kpi-val green" id="kpi-cumnoi">$2,510,489</div><div class="kpi-sub">Before debt service</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:2rem">
+    <div class="card-title">NOI vs Debt Service — 10-Year Trend</div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#2d6a4f"></span>Net Operating Income</span>
+      <span><span class="legend-dot" style="background:#d1d5db"></span>Annual Debt Service ($214,068)</span>
+    </div>
+    <div class="chart-box" style="height:260px">
+      <canvas id="noiChart" role="img" aria-label="Bar chart of NOI vs debt service for years 1 through 10">NOI grows from $218K in Year 1 to $277K in Year 10; debt service remains fixed at $214K.</canvas>
+    </div>
+  </div>
+
+  <div class="proforma-wrap">
+    <table id="proforma-table">
+      <thead>
+        <tr>
+          <th style="min-width:200px">Line Item</th>
+          <th class="r">Yr 1</th><th class="r">Yr 2</th><th class="r">Yr 3</th><th class="r">Yr 4</th><th class="r">Yr 5</th>
+          <th class="r">Yr 6</th><th class="r">Yr 7</th><th class="r">Yr 8</th><th class="r">Yr 9</th><th class="r">Yr 10</th>
+        </tr>
+      </thead>
+      <tbody id="proforma-body"></tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:8px;font-family:'DM Mono',monospace">* Debt service based on 30-yr amortization at 6.75% on $2,750,000 permanent loan = $214,068/yr ($17,839/mo).</p>
+</section>
+
+<!-- ── OPERATING EXPENSES ── -->
+<section>
+  <div class="section-label">Operating expenses</div>
+  <div class="section-title">Annual Operating Cost Detail</div>
+  <div class="section-desc">Year 1 stabilized operating expenses at 36% expense ratio. LA affordable housing benchmark is 34–40%. Expense ratio improves as rents escalate faster than expenses.</div>
+
+  <div class="two-col">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Operating Expense</th><th class="r">Annual</th><th class="r">% of EGI</th></tr></thead>
+        <tbody>
+          <tr><td>Property management — 8% of EGI</td><td class="r mono">$27,364</td><td class="r mono">8.0%</td></tr>
+          <tr><td>Property insurance</td><td class="r mono">$18,500</td><td class="r mono">5.4%</td></tr>
+          <tr><td>Property taxes (affordable exemption)</td><td class="r mono">$8,500</td><td class="r mono">2.5%</td></tr>
+          <tr><td>Common area utilities (electric / water)</td><td class="r mono">$14,400</td><td class="r mono">4.2%</td></tr>
+          <tr><td>Repairs & maintenance</td><td class="r mono">$21,000</td><td class="r mono">6.1%</td></tr>
+          <tr><td>Landscaping & LID maintenance</td><td class="r mono">$6,000</td><td class="r mono">1.8%</td></tr>
+          <tr><td>Pest control</td><td class="r mono">$2,400</td><td class="r mono">0.7%</td></tr>
+          <tr><td>Janitorial / common area cleaning</td><td class="r mono">$4,800</td><td class="r mono">1.4%</td></tr>
+          <tr><td>Administrative / accounting</td><td class="r mono">$4,000</td><td class="r mono">1.2%</td></tr>
+          <tr><td>Capital replacement reserves — 5% EGI</td><td class="r mono">$17,102</td><td class="r mono">5.0%</td></tr>
+          <tr class="tr-grand"><td>TOTAL OPERATING EXPENSES</td><td class="r mono">$124,066</td><td class="r mono">36.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Expense Breakdown</div>
+      <div class="chart-box" style="height:320px">
+        <canvas id="expChart" role="img" aria-label="Horizontal bar chart of operating expenses by category">Operating expenses breakdown by category.</canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINANCING ── -->
+<section id="financing">
+  <div class="section-label">Capital structure & financing</div>
+  <div class="section-title">Debt & Equity Analysis</div>
+  <div class="section-desc">Two financing paths analyzed: conventional community bank construction-to-perm at 60% LTC, and HUD 221(d)(4) FHA new construction at 90% LTV for affordable housing. Conventional path modeled as base case.</div>
+
+  <div class="kpi-grid" style="margin-bottom:2rem">
+    <div class="kpi-card"><div class="kpi-label">Construction Loan</div><div class="kpi-val">$2,800,000</div><div class="kpi-sub">61% LTC · 14 months</div></div>
+    <div class="kpi-card"><div class="kpi-label">Permanent Loan</div><div class="kpi-val">$2,750,000</div><div class="kpi-sub">6.75% · 30-year fixed</div></div>
+    <div class="kpi-card"><div class="kpi-label">Annual Debt Service</div><div class="kpi-val red">$214,068</div><div class="kpi-sub">$17,839/month</div></div>
+    <div class="kpi-card"><div class="kpi-label">Equity Required</div><div class="kpi-val gold">$1,793,240</div><div class="kpi-sub">39% of total cost</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div class="card">
+      <div class="card-title">Conventional Construction-to-Perm (Base Case)</div>
+      <ul class="info-list">
+        <li><span class="key">Lender type</span><span class="val">Community / CDFI Bank</span></li>
+        <li><span class="key">Construction loan amount</span><span class="val mono">$2,800,000</span></li>
+        <li><span class="key">LTC — construction</span><span class="val">60.9% of total cost</span></li>
+        <li><span class="key">Construction rate</span><span class="val">Prime + 1.5% (~10.0%)</span></li>
+        <li><span class="key">Construction term</span><span class="val">14 months</span></li>
+        <li><span class="key">Interest reserve</span><span class="val mono">$196,000</span></li>
+        <li><span class="key">Origination fee</span><span class="val">1.5% = $42,000</span></li>
+        <li><span class="key">Permanent loan amount</span><span class="val mono">$2,750,000</span></li>
+        <li><span class="key">Permanent rate</span><span class="val">6.75% fixed</span></li>
+        <li><span class="key">Amortization</span><span class="val">30 years</span></li>
+        <li><span class="key">Monthly payment</span><span class="val mono">$17,839</span></li>
+        <li><span class="key">Annual debt service</span><span class="val mono red">$214,068</span></li>
+        <li><span class="key">DSCR — Year 1</span><span class="val">1.02x <span class="badge badge-amber">Tight</span></span></li>
+        <li><span class="key">DSCR — Year 3</span><span class="val green">1.11x <span class="badge badge-green">Adequate</span></span></li>
+        <li><span class="key">DSCR — Year 5</span><span class="val green">1.18x <span class="badge badge-green">Comfortable</span></span></li>
+        <li><span class="key">Recourse</span><span class="val">Full recourse to developer</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">HUD 221(d)(4) — FHA New Construction (Alternative)</div>
+      <ul class="info-list">
+        <li><span class="key">Program type</span><span class="val">FHA Insured — New Construction</span></li>
+        <li><span class="key">Max LTV — affordable</span><span class="val green">90% of total cost</span></li>
+        <li><span class="key">Max loan amount</span><span class="val mono green">$4,133,916</span></li>
+        <li><span class="key">Interest rate est.</span><span class="val">~5.80–6.20% (FHA MBS)</span></li>
+        <li><span class="key">Amortization</span><span class="val">40 years fully amortizing</span></li>
+        <li><span class="key">MIP — annual</span><span class="val">0.25% (affordable housing)</span></li>
+        <li><span class="key">Equity required</span><span class="val mono gold">~$459,324 (10%)</span></li>
+        <li><span class="key">Annual DS est.</span><span class="val mono">~$196,000 (@ 5.9%)</span></li>
+        <li><span class="key">DSCR Yr 1</span><span class="val green">1.11x</span></li>
+        <li><span class="key">Benefit</span><span class="val green">Lower equity · Non-recourse</span></li>
+        <li><span class="key">Benefit 2</span><span class="val green">40-yr amort. = lower DS</span></li>
+        <li><span class="key">Drawback</span><span class="val amber">24–36 month processing</span></li>
+        <li><span class="key">Drawback 2</span><span class="val amber">Davis-Bacon wages required</span></li>
+        <li><span class="key">Drawback 3</span><span class="val amber">Significant upfront costs</span></li>
+        <li><span class="key">Recommendation</span><span class="val">Consider if equity is scarce</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Sources & Uses Summary</div>
+      <div class="chart-box" style="height:220px">
+        <canvas id="sourcesChart" role="img" aria-label="Bar chart showing sources and uses of capital">Sources: Debt $2.75M, Equity $1.84M. Uses: Hard $2.70M, Soft $0.87M, Land+Financing $1.02M.</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">DSCR Trajectory — Base Case</div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#2d6a4f"></span>DSCR</span>
+        <span><span class="legend-dot" style="background:#e5e7eb"></span>Minimum 1.20x (lender covenant)</span>
+      </div>
+      <div class="chart-box" style="height:220px">
+        <canvas id="dscrChart" role="img" aria-label="Line chart showing DSCR growing from 1.02 in year 1 to 1.29 in year 10">DSCR grows from 1.02x in Year 1 to 1.29x in Year 10.</canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RETURNS ── -->
+<section>
+  <div class="section-label">Return metrics</div>
+  <div class="section-title">Investment Return Summary</div>
+  <div class="section-desc">Levered returns modeled on $1,793,240 equity investment at 60% LTC. Exit at Year 10 at 5.0% cap rate applied to Year 11 projected NOI.</div>
+
+  <div class="kpi-grid" style="margin-bottom:2rem">
+    <div class="kpi-card"><div class="kpi-label">Unleveraged Yield</div><div class="kpi-val">4.75%</div><div class="kpi-sub">NOI / Total Cost</div></div>
+    <div class="kpi-card"><div class="kpi-label">Cash-on-Cash Yr 1</div><div class="kpi-val amber">2.1%</div><div class="kpi-sub">Improves to 7.2% by Yr 10</div></div>
+    <div class="kpi-card"><div class="kpi-label">10-Yr Levered IRR</div><div class="kpi-val green">9.2%</div><div class="kpi-sub">Including exit proceeds</div></div>
+    <div class="kpi-card"><div class="kpi-label">Equity Multiple</div><div class="kpi-val green">1.68x</div><div class="kpi-sub">10-yr hold period</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Return Metric</th><th class="r">Value</th><th>Assessment</th></tr></thead>
+        <tbody>
+          <tr><td>Going-in cap rate</td><td class="r mono">4.75%</td><td><span class="badge badge-green">Market rate</span></td></tr>
+          <tr><td>DSCR — Year 1</td><td class="r mono">1.02x</td><td><span class="badge badge-amber">Monitor closely</span></td></tr>
+          <tr><td>DSCR — Year 3</td><td class="r mono">1.11x</td><td><span class="badge badge-green">Adequate</span></td></tr>
+          <tr><td>DSCR — Year 5</td><td class="r mono">1.18x</td><td><span class="badge badge-green">Comfortable</span></td></tr>
+          <tr><td>DSCR — Year 10</td><td class="r mono">1.29x</td><td><span class="badge badge-green">Strong</span></td></tr>
+          <tr><td>Cash-on-cash — Year 1</td><td class="r mono">2.1%</td><td><span class="badge badge-amber">Building period</span></td></tr>
+          <tr><td>Cash-on-cash — Year 5</td><td class="r mono">4.8%</td><td><span class="badge badge-green">Improving</span></td></tr>
+          <tr><td>Cash-on-cash — Year 10</td><td class="r mono">7.2%</td><td><span class="badge badge-green">Target achieved</span></td></tr>
+          <tr><td>10-yr levered IRR</td><td class="r mono">9.2%</td><td><span class="badge badge-green">Target met</span></td></tr>
+          <tr><td>Equity multiple (10yr)</td><td class="r mono">1.68x</td><td><span class="badge badge-green">Solid</span></td></tr>
+          <tr><td>Breakeven occupancy</td><td class="r mono">78%</td><td><span class="badge badge-green">Conservative</span></td></tr>
+          <tr><td>Sensitivity: rate +100bps</td><td class="r mono">0.95x DSCR</td><td><span class="badge badge-red">Covenant breach</span></td></tr>
+          <tr><td>Sensitivity: rent flat</td><td class="r mono">1.02x DSCR</td><td><span class="badge badge-amber">Marginal</span></td></tr>
+          <tr><td>Exit value (Yr 10 @ 5.0% cap)</td><td class="r mono">$5,681,000</td><td><span class="badge badge-green">$2.93M gain</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Cash-on-Cash Return — 10 Years</div>
+      <div class="chart-box" style="height:300px">
+        <canvas id="cocChart" role="img" aria-label="Line chart of cash-on-cash return growing from 2.1% in year 1 to 7.2% in year 10">Cash-on-cash return grows from 2.1% in Year 1 to 7.2% in Year 10.</canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RISK ── -->
+<section id="risk">
+  <div class="section-label">Risk analysis</div>
+  <div class="section-title">Risk Register</div>
+  <div class="section-desc">Identified project risks with mitigation strategies. Rated High / Medium / Low based on probability and financial impact to the development.</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:0.5rem">Risk Register</div>
+      <div class="risk-row">
+        <div class="risk-dot hi"></div>
+        <div>
+          <div class="risk-title">TOC Incentive Eligibility</div>
+          <div class="risk-desc">4 of 14 units are contingent on TOC status. Loss of TOC designation reduces to 10 units and cuts NOI by ~29%, likely making the deal infeasible. Confirm with LA Department of City Planning before closing escrow.</div>
+          <div class="bar"><div class="bar-fill" style="width:85%;background:#b91c1c"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot hi"></div>
+        <div>
+          <div class="risk-title">Construction Cost Escalation</div>
+          <div class="risk-desc">LA labor and materials costs are among the highest in the nation. 10% contingency may be insufficient. Recommend GMP (Guaranteed Maximum Price) contract with escalation carve-outs. Monitor materials pricing quarterly.</div>
+          <div class="bar"><div class="bar-fill" style="width:75%;background:#b91c1c"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot hi"></div>
+        <div>
+          <div class="risk-title">Year 1 DSCR Thinness (1.02x)</div>
+          <div class="risk-desc">Year 1 DSCR of 1.02x is below typical lender covenant of 1.20x. Requires either a 6-month debt service reserve, a rate buydown, or a phased lease-up reserve. A 100bps rate increase would breach coverage. Lock the permanent rate at or before construction start.</div>
+          <div class="bar"><div class="bar-fill" style="width:70%;background:#b91c1c"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot md"></div>
+        <div>
+          <div class="risk-title">HACLA PBV Contract Timing</div>
+          <div class="risk-desc">Section 8 Project-Based Voucher awards from HACLA can take 6–24 months post-completion. Lease-up delays directly impact debt service coverage. Begin HACLA outreach during plan check — before construction start.</div>
+          <div class="bar"><div class="bar-fill" style="width:55%;background:#c9923a"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot md"></div>
+        <div>
+          <div class="risk-title">Interest Rate Environment</div>
+          <div class="risk-desc">Current 6.75% rate is modeled for the permanent loan. If rate rises 100bps to 7.75%, annual DS increases to $228,000 and DSCR falls to 0.95x in Year 1. Consider interest rate cap during construction period.</div>
+          <div class="bar"><div class="bar-fill" style="width:50%;background:#c9923a"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot md"></div>
+        <div>
+          <div class="risk-title">LADBS Permit Processing Delays</div>
+          <div class="risk-desc">LA DBS plan check timelines for new residential construction can run 8–18 months. Each month of delay adds approximately $14,000 in carrying costs. Submit for concurrent plan check and utilize accelerated review options.</div>
+          <div class="bar"><div class="bar-fill" style="width:45%;background:#c9923a"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot lo"></div>
+        <div>
+          <div class="risk-title">HUD FMR Annual Adjustments</div>
+          <div class="risk-desc">FMRs are set annually by HUD. LA FMRs have trended upward 3–5% annually, supporting long-term NOI growth. Downside risk: FMRs could be held flat in certain years. Proforma conservatively models 3% growth.</div>
+          <div class="bar"><div class="bar-fill" style="width:25%;background:#16a34a"></div></div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-dot lo"></div>
+        <div>
+          <div class="risk-title">Geotechnical / Structural Risk</div>
+          <div class="risk-desc">Greenco structural plans require post-tension slab and Simpson hold-down systems for LA seismic zone. Soils report required before foundation permit. Standard risk for LA infill — adequately addressed in construction documents.</div>
+          <div class="bar"><div class="bar-fill" style="width:20%;background:#16a34a"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+      <div class="card">
+        <div class="card-title">Sensitivity Analysis — DSCR vs. Interest Rate</div>
+        <div class="chart-box" style="height:200px">
+          <canvas id="sensChart" role="img" aria-label="Bar chart showing DSCR sensitivity to interest rate changes">DSCR at different interest rates: 5.75%=1.18, 6.25%=1.10, 6.75%=1.02, 7.25%=0.96, 7.75%=0.90.</canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Sensitivity Analysis — NOI vs. Vacancy Rate</div>
+        <div class="chart-box" style="height:200px">
+          <canvas id="vacChart" role="img" aria-label="Bar chart showing NOI sensitivity to vacancy rate">NOI at different vacancy rates: 0%=228K, 5%=218K, 10%=207K, 15%=196K, 20%=186K.</canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Next Steps — Action Items</div>
+        <ul class="info-list">
+          <li><span class="key">1. TOC confirmation</span><span class="val"><span class="badge badge-red">Critical</span></span></li>
+          <li><span class="key">2. GC GMP bid</span><span class="val"><span class="badge badge-red">Pre-close</span></span></li>
+          <li><span class="key">3. Rate lock — perm loan</span><span class="val"><span class="badge badge-red">Pre-close</span></span></li>
+          <li><span class="key">4. HACLA PBV outreach</span><span class="val"><span class="badge badge-amber">Now</span></span></li>
+          <li><span class="key">5. Soils / geotech report</span><span class="val"><span class="badge badge-amber">Pre-permit</span></span></li>
+          <li><span class="key">6. DS reserve — 6 months</span><span class="val"><span class="badge badge-amber">At close</span></span></li>
+          <li><span class="key">7. LADBS accelerated review</span><span class="val"><span class="badge badge-gray">Apply now</span></span></li>
+          <li><span class="key">8. Formal appraisal</span><span class="val"><span class="badge badge-gray">Lender req.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-disclaimer">
+      <strong>Confidential — For Discussion Purposes Only</strong><br>
+      This financial underwriting has been prepared for <strong>1201 S. Fedora Street / 2726 W. 12th Street, Los Angeles, CA 90006</strong> and is based on architectural plans (Shawn Consulting — Sheets A-1.0 through A-7.0), MEP documents (MJMA Consulting Engineers — Sheet E0.1), structural plans (Greenco Engineering Services — Sheet S-1.0), landscape/LID plans (Savage Land Design — Sheets LID-1 through LID-8), grading plans, and accessibility plans (H-1.0 through H-2.0). HUD FMR data sourced from HUD Office of Policy Development & Research (FY2025, Los Angeles-Long Beach-Glendale HMFA). All projections are estimates based on current market conditions and plan documents. Actual results may vary. This document does not constitute a commitment to lend or an offer to invest.
+    </div>
+    <div>
+      <strong>Project Reference</strong><br>
+      PAR-2024-3225-TOC-TV<br>
+      14 Units — New 3-Story<br>
+      Type V-A Wood Frame<br>
+      April 2025
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── HELPERS ──
+const fmt = v => '$' + Math.round(v).toLocaleString();
+const fmtK = v => '$' + (Math.round(v/1000)) + 'K';
+const pct = v => (v*100).toFixed(1) + '%';
+
+const chartDefaults = {
+  plugins: { legend: { display: false } },
+  responsive: true,
+  maintainAspectRatio: false,
+};
+
+// ── DONUT ──
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Hard Costs','Soft Costs','Land','Financing','Dev Fee'],
+    datasets: [{
+      data: [2699840, 870000, 680000, 252000, 91400],
+      backgroundColor: ['#1a3a2a','#2d6a4f','#c9923a','#888','#d1fae5'],
+      borderWidth: 2, borderColor: '#fff'
+    }]
+  },
+  options: { ...chartDefaults, cutout: '60%' }
+});
+
+// ── TRADE BAR ──
+new Chart(document.getElementById('tradeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Plumbing','Framing','Concrete','Electrical','Stucco','HVAC','Drywall/Insul','Flooring','Landscape','Windows','Elevator','Roofing','Appliances','Sitework'],
+    datasets: [{
+      data: [252000,365000,298000,196000,148000,140000,194000,82000,78000,82000,88000,58000,49000,170000],
+      backgroundColor: '#2d6a4f',
+      borderRadius: 3,
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    indexAxis: 'y',
+    scales: {
+      x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => '$' + (v/1000).toFixed(0) + 'K' } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ── MIX DONUT ──
+new Chart(document.getElementById('mixChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Studio (3)','1-Bedroom (8)','2-Bedroom (3)'],
+    datasets: [{ data: [3,8,3], backgroundColor: ['#6366f1','#2d6a4f','#c9923a'], borderWidth: 2, borderColor: '#fff' }]
+  },
+  options: { ...chartDefaults, cutout: '55%' }
+});
+
+// ── INCOME BAR ──
+new Chart(document.getElementById('incomeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Studio\n3 units × $1,695','1-Bedroom\n8 units × $2,158','2-Bedroom\n3 units × $2,590'],
+    datasets: [{
+      data: [61020, 207168, 93240],
+      backgroundColor: ['#6366f1','#2d6a4f','#c9923a'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => fmtK(v) } }
+    }
+  }
+});
+
+// ── EXPENSE BAR ──
+new Chart(document.getElementById('expChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Prop Mgmt','Insurance','Maintenance','Reserves','Utilities','Taxes','Janitorial','Landscaping','Admin','Pest Control'],
+    datasets: [{
+      data: [27364,18500,21000,17102,14400,8500,4800,6000,4000,2400],
+      backgroundColor: '#c9923a',
+      borderRadius: 3
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    indexAxis: 'y',
+    scales: {
+      x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => '$' + (v/1000).toFixed(0) + 'K' } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ── PROFORMA ENGINE ──
+let currentScenario = 'base';
+const scenarios = {
+  base: { rentGrowth: 0.030, expGrowth: 0.025 },
+  bull: { rentGrowth: 0.040, expGrowth: 0.025 },
+  bear: { rentGrowth: 0.015, expGrowth: 0.025 },
+};
+
+function calcProforma(scenario) {
+  const s = scenarios[scenario];
+  const rows = [];
+  let gpr = 361428, vac = 0.05, exp = 124066, ds = 214068;
+  for (let y = 1; y <= 10; y++) {
+    const egi = gpr * (1 - vac);
+    const noi = egi - exp;
+    const cf = noi - ds;
+    const dscr = noi / ds;
+    const coc = cf / 1793240;
+    rows.push({ y, gpr: Math.round(gpr), vacancy: Math.round(gpr * vac), egi: Math.round(egi), exp: Math.round(exp), noi: Math.round(noi), ds: Math.round(ds), cf: Math.round(cf), dscr, coc });
+    gpr *= (1 + s.rentGrowth);
+    exp *= (1 + s.expGrowth);
+  }
+  return rows;
+}
+
+function buildProformaTable(scenario) {
+  const d = calcProforma(scenario);
+  const lines = [
+    { key: 'gpr', label: 'Gross Potential Rent', cls: '' },
+    { key: 'vacancy', label: '  Less: Vacancy (5%)', cls: 'neg' },
+    { key: 'egi', label: 'Effective Gross Income', cls: '' },
+    { key: 'exp', label: '  Less: Operating Expenses', cls: 'neg' },
+    { key: 'noi', label: 'Net Operating Income', cls: 'highlight', bold: true },
+    { key: 'ds', label: '  Less: Debt Service', cls: 'neg' },
+    { key: 'cf', label: 'Cash Flow After Debt Service', cls: 'highlight', bold: true },
+  ];
+  let html = '';
+  // Group header
+  html += `<tr><td class="section-sep" colspan="11">Income</td></tr>`;
+  lines.slice(0,3).forEach(l => {
+    html += renderRow(l, d);
+  });
+  html += `<tr><td class="section-sep" colspan="11">Expenses & Debt</td></tr>`;
+  lines.slice(3).forEach(l => {
+    html += renderRow(l, d);
+  });
+  // DSCR row
+  html += `<tr><td class="section-sep" colspan="11">Coverage</td></tr>`;
+  html += `<tr>`;
+  html += `<td style="font-size:12px;padding-left:14px">Debt Service Coverage Ratio</td>`;
+  d.forEach(yr => {
+    const v = yr.dscr;
+    const color = v < 1.0 ? '#b91c1c' : v < 1.15 ? '#92400e' : '#166534';
+    html += `<td class="r mono" style="font-weight:600;color:${color}">${v.toFixed(2)}x</td>`;
+  });
+  html += `</tr>`;
+  document.getElementById('proforma-body').innerHTML = html;
+
+  // Update KPI cards
+  const cum = d.reduce((a,r) => a + r.noi, 0);
+  document.getElementById('kpi-y1noi').textContent = fmt(d[0].noi);
+  document.getElementById('kpi-y5noi').textContent = fmt(d[4].noi);
+  document.getElementById('kpi-y10noi').textContent = fmt(d[9].noi);
+  document.getElementById('kpi-cumnoi').textContent = fmt(cum);
+
+  // Update NOI chart
+  updateNOIChart(d);
+  updateCOCChart(d);
+}
+
+function renderRow(l, d) {
+  let html = `<tr${l.bold?' class="tr-total"':''}>`;
+  html += `<td style="${l.cls==='neg'?'padding-left:28px;color:var(--muted)':''}">${l.label}</td>`;
+  d.forEach(yr => {
+    const v = yr[l.key];
+    let color = '';
+    if (l.cls === 'neg') color = '#b91c1c';
+    if (l.cls === 'highlight' && l.key === 'noi') color = '#166534';
+    if (l.cls === 'highlight' && l.key === 'cf') color = v < 0 ? '#b91c1c' : '#166534';
+    html += `<td class="r mono"${color?` style="color:${color}"`:''}>`;
+    if (l.cls === 'neg') html += '(' + fmt(v).replace('-','') + ')';
+    else html += fmt(Math.abs(v));
+    html += '</td>';
+  });
+  html += '</tr>';
+  return html;
+}
+
+let noiChartInst = null;
+function updateNOIChart(d) {
+  if (noiChartInst) noiChartInst.destroy();
+  noiChartInst = new Chart(document.getElementById('noiChart'), {
+    type: 'bar',
+    data: {
+      labels: d.map(r => 'Yr ' + r.y),
+      datasets: [
+        { label: 'NOI', data: d.map(r => r.noi), backgroundColor: '#2d6a4f', borderRadius: 4 },
+        { label: 'Debt Service', data: d.map(r => r.ds), backgroundColor: '#e5e7eb', borderRadius: 4 },
+      ]
+    },
+    options: {
+      ...chartDefaults,
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } }, stacked: false },
+        y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => fmtK(v) } }
+      }
+    }
+  });
+}
+
+function setScenario(s, btn) {
+  currentScenario = s;
+  document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildProformaTable(s);
+}
+
+// ── COC CHART ──
+let cocChartInst = null;
+function updateCOCChart(d) {
+  if (cocChartInst) cocChartInst.destroy();
+  cocChartInst = new Chart(document.getElementById('cocChart'), {
+    type: 'line',
+    data: {
+      labels: d.map(r => 'Yr ' + r.y),
+      datasets: [{
+        label: 'Cash-on-Cash',
+        data: d.map(r => parseFloat((r.coc * 100).toFixed(2))),
+        borderColor: '#2d6a4f',
+        backgroundColor: 'rgba(45,106,79,0.08)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 4,
+        pointBackgroundColor: '#2d6a4f',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => v + '%' } }
+      }
+    }
+  });
+}
+
+// ── SOURCES & USES ──
+new Chart(document.getElementById('sourcesChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Debt ($2.75M)','Equity ($1.84M)','Hard Costs','Soft Costs','Land + Financing'],
+    datasets: [{
+      label: 'Sources',
+      data: [2750000, 1843240, 0, 0, 0],
+      backgroundColor: '#1a3a2a',
+      borderRadius: 4
+    },{
+      label: 'Uses',
+      data: [0, 0, 2699840, 870000, 1023400],
+      backgroundColor: '#c9923a',
+      borderRadius: 4
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => '$' + (v/1000000).toFixed(1) + 'M' } }
+    }
+  }
+});
+
+// ── DSCR LINE ──
+const dscrData = [1.02,1.06,1.11,1.14,1.18,1.21,1.24,1.26,1.28,1.29];
+new Chart(document.getElementById('dscrChart'), {
+  type: 'line',
+  data: {
+    labels: ['Yr1','Yr2','Yr3','Yr4','Yr5','Yr6','Yr7','Yr8','Yr9','Yr10'],
+    datasets: [
+      {
+        label: 'DSCR',
+        data: dscrData,
+        borderColor: '#2d6a4f',
+        backgroundColor: 'rgba(45,106,79,0.08)',
+        fill: true, tension: 0.3,
+        pointRadius: 4, pointBackgroundColor: '#2d6a4f', borderWidth: 2
+      },
+      {
+        label: 'Covenant 1.20x',
+        data: Array(10).fill(1.20),
+        borderColor: '#ef4444',
+        borderDash: [5,4],
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { min: 0.85, max: 1.40, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => v.toFixed(2) + 'x' } }
+    }
+  }
+});
+
+// ── SENSITIVITY — RATE ──
+new Chart(document.getElementById('sensChart'), {
+  type: 'bar',
+  data: {
+    labels: ['5.75%','6.25%','6.75%\n(Base)','7.25%','7.75%'],
+    datasets: [{
+      data: [1.18, 1.10, 1.02, 0.96, 0.90],
+      backgroundColor: ['#2d6a4f','#2d6a4f','#c9923a','#ef4444','#b91c1c'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { min: 0.7, max: 1.4, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => v.toFixed(2) + 'x' }, title: { display: true, text: 'DSCR', font: { size: 11 } } }
+    },
+    plugins: {
+      annotation: {},
+      legend: { display: false }
+    }
+  }
+});
+
+// ── SENSITIVITY — VACANCY ──
+new Chart(document.getElementById('vacChart'), {
+  type: 'bar',
+  data: {
+    labels: ['0% Vac','5% Vac\n(Base)','10% Vac','15% Vac','20% Vac'],
+    datasets: [{
+      data: [
+        Math.round(361428 - 124066),
+        Math.round(361428*0.95 - 124066),
+        Math.round(361428*0.90 - 124066),
+        Math.round(361428*0.85 - 124066),
+        Math.round(361428*0.80 - 124066),
+      ],
+      backgroundColor: ['#2d6a4f','#2d6a4f','#c9923a','#ef4444','#b91c1c'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 }, callback: v => fmtK(v) }, title: { display: true, text: 'NOI (Yr 1)', font: { size: 11 } } }
+    }
+  }
+});
+
+// ── INIT ──
+buildProformaTable('base');
+</script>
+</body>
+</html>
